@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Farruxbek va Ziyodaxon — To'y taklifnomasi</title>
+<meta name="description" content="20-dekabr 2026-yil, soat 18:00. «Visol oqshomi» — «SHAHZODA» restorani.">
+<meta property="og:title" content="Farruxbek va Ziyodaxon — To'y taklifnomasi">
+<meta property="og:description" content="20-dekabr 2026-yil, soat 18:00. «Visol oqshomi» — «SHAHZODA» restorani.">
+<meta name="theme-color" content="#3d1d13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown:#3d1d13; --brown-2:#4a271b; --brown-3:#2c140c;
+    --cream:#f9efdc; --cream-2:#fbf3df; --ink:#342015; --soft:#c9b49a;
+    --script:'Great Vibes','Snell Roundhand',cursive;
+    --sans:'DM Sans',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--brown);color:var(--cream);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.locked{overflow:hidden;height:100svh}
+  .wrap{max-width:460px;margin:0 auto;padding:0 26px;position:relative}
+  section{position:relative;text-align:center}
+  .caps{font-size:12px;letter-spacing:.32em;text-transform:uppercase;font-weight:400}
+  .script{font-family:var(--script);font-weight:400;line-height:1.05}
+
+  /* ===== Sparkles ===== */
+  .spark{position:absolute;color:var(--soft);font-size:12px;opacity:.7;animation:twinkle 3.5s ease-in-out infinite;pointer-events:none}
+  @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1)}}
+
+  /* ===== Opening cover ===== */
+  #cover{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:var(--brown)}
+  .curtain{position:absolute;top:0;bottom:0;width:50.5%;transition:transform 1.6s cubic-bezier(.7,0,.25,1);
+    background:repeating-linear-gradient(90deg,#3a1b11 0,#4b2619 22px,#331710 46px,#45231a 70px)}
+  .curtain.l{left:0;box-shadow:inset -30px 0 60px rgba(0,0,0,.35)}
+  .curtain.r{right:0;box-shadow:inset 30px 0 60px rgba(0,0,0,.35)}
+  #cover.open .curtain.l{transform:translateX(-102%)}
+  #cover.open .curtain.r{transform:translateX(102%)}
+  .cover-inner{position:relative;z-index:2;text-align:center;padding:30px;transition:opacity .6s}
+  #cover.open .cover-inner{opacity:0}
+  .cover-inner .script{font-size:44px;margin:12px 0 6px}
+  .cover-inner p{color:var(--soft);font-size:14px}
+  .open-btn{margin-top:34px;display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border:1px solid rgba(249,239,220,.6);border-radius:999px;background:rgba(249,239,220,.06);color:var(--cream);font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;animation:breathe 2.6s ease-in-out infinite}
+  .open-btn:hover{background:rgba(249,239,220,.14)}
+  @keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(249,239,220,.25)}50%{box-shadow:0 0 0 10px rgba(249,239,220,0)}}
+
+  /* ===== Hero ===== */
+  .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 45%,rgba(110,58,38,.45),transparent 70%),
+      repeating-linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.10) 60px,rgba(255,255,255,.02) 120px,rgba(0,0,0,0) 190px),
+      linear-gradient(180deg,#341810,#3d1d13 40%,#2f160e)}
+  .oval{position:relative;width:min(84vw,330px);aspect-ratio:3/4.1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .oval::before,.oval::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(249,239,220,.55)}
+  .oval::before{inset:0}
+  .oval::after{inset:9px;border-color:rgba(249,239,220,.28)}
+  .hero .mono{font-size:13px;letter-spacing:.45em;margin-bottom:16px}
+  .hero .names{font-size:64px;margin-top:18px}
+  .hero .names small{display:block;font-family:var(--sans);font-size:15px;margin:4px 0 2px;opacity:.85}
+  .hero .date{margin-top:22px;font-size:13px;letter-spacing:.3em;color:var(--soft)}
+  .scroll-hint{position:absolute;bottom:26px;left:0;right:0;font-size:10px;letter-spacing:.3em;color:var(--soft);line-height:1.8}
+  .scroll-hint::after{content:"";display:block;width:1px;height:30px;margin:8px auto 0;background:var(--soft);animation:drop 2.2s ease-in-out infinite;transform-origin:top}
+  @keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ===== Invitation text ===== */
+  .invite{padding:96px 0 70px}
+  .invite h2{font-size:52px;margin-bottom:28px}
+  .invite p{font-size:17px;line-height:1.75;font-weight:300}
+  .invite b{font-weight:500}
+  .invite .event{font-family:var(--script);font-size:34px;display:block;margin:4px 0;color:var(--cream)}
+  .family{margin-top:34px;color:var(--soft);font-size:15px}
+  .family strong{display:block;color:var(--cream);font-size:22px;letter-spacing:.14em;font-weight:500;margin-top:4px}
+
+  /* ===== Countdown ===== */
+  .countdown{padding:20px 0 110px}
+  .countdown h3{font-size:40px;margin-bottom:22px}
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .count div{border:1px solid rgba(249,239,220,.3);border-radius:16px;padding:16px 2px 12px;background:rgba(249,239,220,.04)}
+  .count b{display:block;font-size:32px;font-weight:500;line-height:1.1}
+  .count span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+  .done-msg{font-family:var(--script);font-size:40px}
+
+  /* ===== Cream arch section ===== */
+  .arch{background:var(--cream-2);color:var(--ink);border-radius:50vw 50vw 90px 90px / 38vw 38vw 90px 90px;padding:70px 0 80px}
+  @media(min-width:520px){.arch{border-radius:260px 260px 90px 90px}}
+  .pin{width:30px;height:30px;margin:0 auto 6px;color:var(--ink)}
+  .arch h3{font-size:48px;margin-bottom:6px}
+  .illus{width:100%;max-width:360px;margin:10px auto 18px;color:#6b5040}
+  .venue-name{font-size:21px;font-weight:600;letter-spacing:.02em}
+  .venue-sub{font-size:15px;color:#6b5040;margin-top:4px}
+  .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;border:1px solid #8a6f5c;color:var(--ink);text-decoration:none;font-family:var(--sans);font-size:15px;background:transparent;cursor:pointer;transition:.25s}
+  .pill:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .pill.dark{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .pill.dark:hover{background:#5a3a2a}
+  .sep{width:140px;margin:64px auto 46px;color:#b39b86}
+
+  /* Timeline (optional) */
+  .timeline{text-align:left;margin:26px 0 0 8px;position:relative;padding-left:40px}
+  .timeline::before{content:"";position:absolute;left:7px;top:12px;bottom:12px;width:2px;background:var(--ink)}
+  .t-item{position:relative;padding-bottom:30px}
+  .t-item::before{content:"";position:absolute;left:-40px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--ink)}
+  .t-time{font-size:22px;font-weight:600}
+  .t-title{font-size:16px}
+
+  /* To'yona */
+  .gift-text{font-size:15px;color:#6b5040;max-width:330px;margin:0 auto}
+  .cards{display:grid;gap:16px;margin-top:26px}
+  .bank{position:relative;text-align:left;border-radius:20px;padding:20px 22px 18px;color:var(--cream);overflow:hidden;
+    background:radial-gradient(120% 140% at 100% 0%,#6a3a26 0%,#3d1d13 55%,#2c140c 100%);box-shadow:0 14px 30px rgba(61,29,19,.25)}
+  .bank::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(249,239,220,.18)}
+  .bank-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+  .chip{width:34px;height:25px;border-radius:6px;border:1px solid rgba(249,239,220,.5);margin:18px 0 12px;background:linear-gradient(135deg,rgba(249,239,220,.25),rgba(249,239,220,.05))}
+  .bank-num{font-size:21px;letter-spacing:.12em;font-weight:500;white-space:nowrap}
+  .bank-name{margin-top:8px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+  .copy{margin-top:14px;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid rgba(249,239,220,.55);background:rgba(249,239,220,.08);color:var(--cream);font-family:var(--sans);font-size:14px;cursor:pointer;transition:.25s}
+  .copy:hover{background:rgba(249,239,220,.18)}
+  .copy.ok{background:var(--cream);color:var(--ink)}
+  .gift-icon{width:34px;height:34px;margin:0 auto 6px;color:var(--ink)}
+  /* ===== Final ===== */
+  .final{padding:110px 0 40px}
+  .final h2{font-size:50px}
+  .final p{margin-top:18px;color:var(--cream);font-size:15px}
+  .final p strong{font-weight:500;letter-spacing:.12em}
+  .rings{width:240px;margin:44px auto 0;color:var(--cream)}
+  footer{padding:30px 0 60px;text-align:center;font-size:11px;letter-spacing:.3em;color:rgba(249,239,220,.35)}
+
+  /* Music */
+  #music{position:fixed;right:16px;bottom:18px;z-index:50;width:52px;height:52px;border-radius:50%;border:1px solid rgba(249,239,220,.5);background:rgba(61,29,19,.88);color:var(--cream);display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
+  #music.show{display:flex}
+  #music .bars i{display:inline-block;width:2px;margin:0 1px;background:currentColor;height:4px;vertical-align:bottom}
+  #music.playing .bars i{animation:eq .9s ease-in-out infinite}
+  #music.playing .bars i:nth-child(2){animation-delay:.2s}
+  #music.playing .bars i:nth-child(3){animation-delay:.4s}
+  @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s ease}
+  .reveal.in{opacity:1;transform:none}
+  .draw path,.draw circle,.draw ellipse,.draw line,.draw rect,.draw polyline{stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 3.2s ease}
+  .draw.in path,.draw.in circle,.draw.in ellipse,.draw.in line,.draw.in rect,.draw.in polyline{stroke-dashoffset:0}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    .draw *{stroke-dashoffset:0!important}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- ===== OCHILISH (parda) ===== -->
+<div id="cover">
+  <div class="curtain l"></div><div class="curtain r"></div>
+  <div class="cover-inner">
+    <p class="caps" style="color:var(--soft)">Assalomu alaykum</p>
+    <div class="script" id="coverGuest">Hurmatli mehmon!</div>
+    <p>Sizga to'y taklifnomasi keldi</p>
+    <button class="open-btn" id="openBtn">✦ Ochish ✦</button>
+  </div>
+</div>
+
+<button id="music" aria-label="Musiqa"><span class="bars"><i></i><i></i><i></i></span></button>
+<audio id="audio" loop preload="none"></audio>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <span class="spark" style="top:19%;left:18%">✦</span>
+    <span class="spark" style="top:27%;right:15%;animation-delay:1s">✦</span>
+    <span class="spark" style="bottom:20%;right:24%;animation-delay:2s">✦</span>
+    <span class="spark" style="bottom:30%;left:10%;animation-delay:1.5s;font-size:9px">✦</span>
+    <div class="oval">
+      <p class="caps mono" id="mono">F &amp; Z</p>
+      <p class="caps">Nikoh to'yi</p>
+      <h1 class="script names"><span id="groom">Farruxbek</span><small>va</small><span id="bride">Ziyodaxon</span></h1>
+      <p class="caps date" id="heroDate">20 · 12 · 2026</p>
+    </div>
+    <div class="scroll-hint caps">Davomini ko'rish uchun<br>pastga suring</div>
+  </section>
+
+  <!-- TAKLIF MATNI -->
+  <section class="invite">
+    <div class="wrap reveal">
+      <h2 class="script" id="greet">Hurmatli mehmon!</h2>
+      <p id="inviteText"></p>
+      <div class="family">Hurmat va ehtirom ila<strong id="family">QOSIMOVLAR</strong>oilasi</div>
+    </div>
+  </section>
+
+  <!-- SANAGICH -->
+  <section class="countdown">
+    <div class="wrap reveal">
+      <h3 class="script" id="cdTitle">To'yga qoldi</h3>
+      <div class="count" id="count">
+        <div><b id="cd-d">0</b><span>kun</span></div>
+        <div><b id="cd-h">00</b><span>soat</span></div>
+        <div><b id="cd-m">00</b><span>daqiqa</span></div>
+        <div><b id="cd-s">00</b><span>soniya</span></div>
+      </div>
+      <div class="btns"><a class="pill" id="calBtn" target="_blank" rel="noopener" style="color:var(--cream);border-color:rgba(249,239,220,.5)">Kalendarga qo'shish</a></div>
+    </div>
+  </section>
+
+  <!-- KREM BO'LIM: manzil, dastur, javob -->
+  <section class="arch">
+    <div class="wrap">
+      <div class="reveal">
+        <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+        <h3 class="script">To'y manzili</h3>
+      </div>
+
+      <!-- Restoran illyustratsiyasi (chiziqli) -->
+      <svg class="illus draw reveal" viewBox="0 0 360 230" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- ground -->
+        <path d="M10 214h340"/>
+        <!-- building -->
+        <path d="M60 214V92h240v122"/>
+        <path d="M52 92h256l-10-14H62z"/>
+        <path d="M70 78l110-40 110 40"/>
+        <path d="M150 52q30-22 60 0"/>
+        <circle cx="180" cy="62" r="6"/>
+        <!-- sign -->
+        <rect x="128" y="100" width="104" height="20" rx="3"/>
+        <text id="signText" x="180" y="114.5" text-anchor="middle" fill="currentColor" stroke="none" font-family="DM Sans, sans-serif" font-size="10" letter-spacing="3">SHAHZODA</text>
+        <!-- central arch door -->
+        <path d="M148 214v-62a32 32 0 0 1 64 0v62"/>
+        <path d="M156 214v-60a24 24 0 0 1 48 0v60"/>
+        <path d="M180 130v84"/>
+        <!-- windows left -->
+        <path d="M78 186v-36a14 14 0 0 1 28 0v36z"/>
+        <path d="M92 136v50M78 166h28"/>
+        <path d="M112 186v-36a14 14 0 0 1 28 0v36z"/>
+        <path d="M126 136v50M112 166h28"/>
+        <!-- windows right -->
+        <path d="M220 186v-36a14 14 0 0 1 28 0v36z"/>
+        <path d="M234 136v50M220 166h28"/>
+        <path d="M254 186v-36a14 14 0 0 1 28 0v36z"/>
+        <path d="M268 136v50M254 166h28"/>
+        <!-- columns -->
+        <path d="M66 214V96M294 214V96"/>
+        <!-- steps -->
+        <path d="M140 214h80M144 208h72"/>
+        <!-- trees -->
+        <path d="M30 214v-30"/>
+        <path d="M30 186c-14-2-16-20-6-26-4-12 10-20 18-12 10-4 18 8 12 16 8 8 0 22-10 20-4 4-10 4-14 2z"/>
+        <path d="M330 214v-30"/>
+        <path d="M330 186c-14-2-16-20-6-26-4-12 10-20 18-12 10-4 18 8 12 16 8 8 0 22-10 20-4 4-10 4-14 2z"/>
+        <!-- flower pots -->
+        <path d="M128 214l-4-12h16l-4 12M132 202c-6-6-4-14 0-16 4 2 6 10 0 16zM132 202c-8-2-12-8-10-12M132 202c8-2 12-8 10-12"/>
+        <path d="M228 214l-4-12h16l-4 12M232 202c-6-6-4-14 0-16 4 2 6 10 0 16zM232 202c-8-2-12-8-10-12M232 202c8-2 12-8 10-12"/>
+        <!-- lanterns -->
+        <path d="M150 140v6M210 140v6"/>
+      </svg>
+
+      <div class="reveal">
+        <p class="venue-name" id="venueName">«SHAHZODA» restorani</p>
+        <p class="venue-sub" id="venueNote">Mo'ljal: Shifokorlar shaharchasi</p>
+        <div class="btns">
+          <a class="pill dark" id="yandexBtn" target="_blank" rel="noopener">Yandex xarita</a>
+          <a class="pill" id="googleBtn" target="_blank" rel="noopener">Google Maps</a>
+        </div>
+      </div>
+
+      <div id="programBlock">
+        <svg class="sep" viewBox="0 0 140 12" fill="none" stroke="currentColor"><path d="M0 6h54M86 6h54"/><path d="M70 0l5 6-5 6-5-6z"/></svg>
+        <h3 class="script reveal" style="font-size:48px">Kun dasturi</h3>
+        <div class="timeline reveal" id="timeline"></div>
+      </div>
+
+      <svg class="sep" viewBox="0 0 140 12" fill="none" stroke="currentColor"><path d="M0 6h54M86 6h54"/><path d="M70 0l5 6-5 6-5-6z"/></svg>
+      <div class="reveal" id="giftBlock">
+        <svg class="gift-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1"/><path d="M2.5 9h19V6.5h-19zM12 6.5v14"/><path d="M12 6.5C10.5 3 7 2.5 6.5 4.5S9 6.5 12 6.5zM12 6.5c1.5-3.5 5-4 5.5-2S15 6.5 12 6.5z"/></svg>
+        <h3 class="script" style="font-size:48px">To'yona</h3>
+        <p class="gift-text" id="giftText"></p>
+        <div class="cards" id="cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- YAKUN -->
+  <section class="final">
+    <span class="spark" style="top:12%;left:14%">✦</span>
+    <span class="spark" style="top:30%;right:12%;animation-delay:1.2s">✦</span>
+    <div class="wrap">
+      <div class="reveal">
+        <h2 class="script">Sizni intiqlik bilan kutamiz!</h2>
+        <p>Hurmat va ehtirom ila, <strong id="family2">QOSIMOVLAR</strong> oilasi</p>
+      </div>
+      <!-- Uzuklar va gullar illyustratsiyasi -->
+      <svg class="rings draw reveal" viewBox="0 0 240 200" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="96" cy="122" rx="44" ry="46"/>
+        <ellipse cx="96" cy="122" rx="37" ry="39"/>
+        <ellipse cx="146" cy="128" rx="40" ry="42"/>
+        <ellipse cx="146" cy="128" rx="33" ry="35"/>
+        <path d="M84 76l12-14 12 14-12 10z"/>
+        <path d="M84 76h24M96 62v24M90 69l6 7 6-7"/>
+        <!-- sparkle on diamond -->
+        <path d="M118 56v8M114 60h8"/>
+        <!-- left branch -->
+        <path d="M30 170c20-10 34-30 40-56"/>
+        <path d="M44 156c-12-2-18-10-16-18 10 0 16 8 16 18zM56 138c-12-4-16-12-12-20 10 2 14 10 12 20zM64 120c-10-6-12-14-6-20 8 4 10 12 6 20z"/>
+        <path d="M48 160c8-8 18-8 22-2-6 6-16 6-22 2zM60 142c8-6 18-4 20 2-6 6-16 4-20-2z"/>
+        <!-- right branch -->
+        <path d="M212 172c-18-12-28-32-30-56"/>
+        <path d="M198 158c12-2 18-10 16-18-10 0-16 8-16 18zM188 140c12-4 16-12 12-20-10 2-14 10-12 20zM182 122c10-6 12-14 6-20-8 4-10 12-6 20z"/>
+        <!-- small flowers -->
+        <circle cx="34" cy="172" r="4"/><path d="M34 166v-3M34 178v3M28 172h-3M40 172h3"/>
+        <circle cx="210" cy="174" r="4"/><path d="M210 168v-3M210 180v3M204 174h-3M216 174h3"/>
+      </svg>
+    </div>
+  </section>
+  <footer>F &amp; Z · 2026</footer>
+</main>
+
+<script>
+/* =========================================================
+   MA'LUMOTLAR — faqat shu qismni o'zgartiring
+   ========================================================= */
+const CONFIG = {
+  groom: "Farruxbek",
+  bride: "Ziyodaxon",
+  family: "Qosimovlar",
+  date: "2026-12-20T18:00:00+05:00",            // Toshkent vaqti
+  eventName: "Visol oqshomi",
+  venue: {
+    name: "«SHAHZODA» restorani",
+    note: "Mo'ljal: Shifokorlar shaharchasi",
+    sign: "Shahzoda",                             // illyustratsiyadagi peshlavha yozuvi
+    // Yandex/Google'dagi aniq "Ulashish" havolasini qo'ying (bo'sh bo'lsa qidiruv ochiladi)
+    yandex: "https://yandex.ru/navi?text=41.360399,69.180352&si=e04v202zyzzeectcje7jtqzuv8",
+    google: "https://www.google.com/maps/place/41%C2%B021'37.4%22N+69%C2%B010'49.3%22E/@41.360399,69.1777771,17z/data=!3m1!4b1!4m4!3m3!8m2!3d41.360399!4d69.180352",
+    search: "41.360399,69.180352"
+  },
+  // Kun dasturi kerak bo'lsa to'ldiring, bo'sh qolsa bo'lim ko'rinmaydi:
+  // { time: "18:00", title: "Mehmonlarni kutib olish" }
+  program: [],
+  // To'yona: karta raqamlarini shu yerga yozing (bir nechta bo'lishi mumkin)
+  giftText: "Bizni masofadan tabriklamoqchi bo'lsangiz, to'yonangizni quyidagi kartaga yo'llashingiz mumkin. Duolaringiz biz uchun eng katta sovg'a!",
+  cards: [
+    { number: "9860 6004 4042 4718", holder: "Farrux Yo'ldoshev", type: "Humo", label: "To'yona uchun" }
+  ],
+  music: "music.m4a"
+};
+/* ========================================================= */
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const target = new Date(CONFIG.date);
+const months = ["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+const hhmm = `${pad(target.getHours())}:${pad(target.getMinutes())}`;
+
+// Shaxsiy murojaat: havola oxiriga ?mehmon=Akmal%20aka qo'shilsa, ism chiqadi
+const guest = (new URLSearchParams(location.search).get("mehmon") || "").trim().slice(0, 60);
+const greet = guest ? `Hurmatli ${guest}!` : "Hurmatli mehmon!";
+$("coverGuest").textContent = greet;
+$("greet").textContent = greet;
+
+const { groom: g, bride: b } = CONFIG;
+document.title = `${g} va ${b} — To'y taklifnomasi`;
+$("groom").textContent = g; $("bride").textContent = b;
+$("mono").textContent = `${g[0]} & ${b[0]}`;
+$("heroDate").textContent = `${pad(target.getDate())} · ${pad(target.getMonth()+1)} · ${target.getFullYear()} · ${hhmm}`;
+$("family").textContent = $("family2").textContent = CONFIG.family.toUpperCase();
+
+$("inviteText").innerHTML =
+  `Sizni aziz farzandlarimiz <b>${esc(g)}</b> va <b>${esc(b)}</b>larning nikoh to'ylari munosabati bilan ` +
+  `<b>${target.getFullYear()}-yil ${target.getDate()}-${months[target.getMonth()]}</b> kuni soat <b>${hhmm}</b> da yoziladigan` +
+  `<span class="event">«${esc(CONFIG.eventName)}»</span>dasturxoniga taklif etamiz.`;
+
+$("venueName").textContent = CONFIG.venue.name;
+$("venueNote").textContent = CONFIG.venue.note;
+$("signText").textContent = (CONFIG.venue.sign || "").toUpperCase();
+const q = encodeURIComponent(CONFIG.venue.search);
+$("yandexBtn").href = CONFIG.venue.yandex || `https://yandex.uz/maps/?text=${q}`;
+$("googleBtn").href = CONFIG.venue.google || `https://www.google.com/maps/search/?api=1&query=${q}`;
+
+if (CONFIG.program.length) {
+  $("timeline").innerHTML = CONFIG.program.map(p =>
+    `<div class="t-item"><div class="t-time">${esc(p.time)}</div><div class="t-title">${esc(p.title)}</div></div>`).join("");
+} else $("programBlock").remove();
+
+// Kalendar
+const fmt = d => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+$("calBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  `&text=${encodeURIComponent(`${g} va ${b} — ${CONFIG.eventName}`)}` +
+  `&dates=${fmt(target)}/${fmt(new Date(target.getTime() + 5*3600e3))}` +
+  `&location=${encodeURIComponent(CONFIG.venue.name + ", " + CONFIG.venue.search)}`;
+
+// Sanagich
+let timer;
+function tick() {
+  let diff = target - Date.now();
+  if (diff <= 0) {
+    clearInterval(timer);
+    $("cdTitle").textContent = "To'yingiz muborak bo'lsin!";
+    $("count").style.display = "none";
+    return;
+  }
+  const d = Math.floor(diff / 864e5); diff %= 864e5;
+  const h = Math.floor(diff / 36e5); diff %= 36e5;
+  $("cd-d").textContent = d; $("cd-h").textContent = pad(h);
+  $("cd-m").textContent = pad(Math.floor(diff / 6e4));
+  $("cd-s").textContent = pad(Math.floor((diff % 6e4) / 1e3));
+}
+tick(); timer = setInterval(tick, 1000);
+
+// Musiqa
+const audio = $("audio"), mBtn = $("music");
+if (CONFIG.music) { audio.src = CONFIG.music; mBtn.classList.add("show"); }
+const play = () => CONFIG.music && audio.play().then(() => mBtn.classList.add("playing")).catch(() => {});
+mBtn.onclick = () => audio.paused ? play() : (audio.pause(), mBtn.classList.remove("playing"));
+
+// Parda ochilishi
+$("openBtn").onclick = () => {
+  $("cover").classList.add("open");
+  document.body.classList.remove("locked");
+  play();
+  setTimeout(() => $("cover").remove(), 1700);
+};
+
+// Ko'rinishda paydo bo'lish
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// To'yona kartalari
+if (CONFIG.cards.length) {
+  $("giftText").textContent = CONFIG.giftText;
+  $("cards").innerHTML = CONFIG.cards.map((c, i) => `
+    <div class="bank">
+      <div class="bank-top"><span>${esc(c.label || "")}</span><span>${esc(c.type || "")}</span></div>
+      <div class="chip"></div>
+      <div class="bank-num">${esc(c.number)}</div>
+      <div class="bank-name">${esc(c.holder || "")}</div>
+      <button class="copy" data-i="${i}" type="button">Nusxa olish</button>
+    </div>`).join("");
+  $("cards").addEventListener("click", async e => {
+    const btn = e.target.closest(".copy"); if (!btn) return;
+    const num = CONFIG.cards[btn.dataset.i].number.replace(/\s/g, "");
+    try { await navigator.clipboard.writeText(num); }
+    catch {
+      const t = document.createElement("textarea"); t.value = num; document.body.appendChild(t);
+      t.select(); document.execCommand("copy"); t.remove();
+    }
+    btn.textContent = "Nusxalandi ✓"; btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = "Nusxa olish"; btn.classList.remove("ok"); }, 2000);
+  });
+} else $("giftBlock").previousElementSibling.remove(), $("giftBlock").remove();
+</script>
+</body>
+</html>
